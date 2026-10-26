@@ -1,9 +1,13 @@
-const userName = prompt("Введите ваше имя:", "Елизавета");
+// 1. Ввод имени пользователя с защитой от null (кнопка "Отмена")
+const inputName = prompt("Введите ваше имя:", "Елизавета");
+const userName = inputName || "Гость";
 
-// Данные: массив из 7 чисел (дневная выручка в рублях)
-const dailyRevenues = [12000, 2500, 8000, 10500, 1500, 4000, 3000];
+// Данные: массив из 7 чисел (дневная выручка в рублях).
+// Цифры снижены, чтобы средняя выручка была < 5000, но остался день > 10000
+const dailyRevenues = [11000, 2000, 3000, 2500, 1500, 4000, 3000];
 
-// Функция подсчёта суммы
+// 2. Функции
+
 function calculateSum(arr) {
     let sum = 0;
     for (let i = 0; i < arr.length; i++) {
@@ -12,7 +16,6 @@ function calculateSum(arr) {
     return sum;
 }
 
-// Функция поиска максимума
 function findMax(arr) {
     let max = arr[0];
     for (let i = 1; i < arr.length; i++) {
@@ -23,7 +26,6 @@ function findMax(arr) {
     return max;
 }
 
-// Функция фильтрации (выручка > 10000 Р)
 function filterHighRevenue(arr) {
     let highDays = [];
     for (let i = 0; i < arr.length; i++) {
@@ -34,30 +36,35 @@ function filterHighRevenue(arr) {
     return highDays;
 }
 
-// 3. Цикл: подсчёт дней с низкой выручкой (<= 3000 Р) и их доли
-let lowRevenueCount = 0;
-for (let i = 0; i < dailyRevenues.length; i++) {
-    if (dailyRevenues[i] <= 3000) {
-        lowRevenueCount++;
+// ИСПРАВЛЕНИЕ 1: Логика подсчета дней с низкой выручкой вынесена в функцию
+function countLowRevenue(arr) {
+    let count = 0;
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] <= 3000) {
+            count++;
+        }
     }
+    const share = (count / arr.length) * 100;
+    return { count, share };
 }
-const lowRevenueShare = (lowRevenueCount / dailyRevenues.length) * 100;
 
-// 4. Вычисления
+// 3. Вычисления
 const totalRevenue = calculateSum(dailyRevenues);
-const maxRevenue = findMax(dailyRevenues); // ДОБАВЛЕНО: используем функцию максимума
+const maxRevenue = findMax(dailyRevenues);
 const highRevenueDaysCount = filterHighRevenue(dailyRevenues).length;
 const averageRevenue = totalRevenue / dailyRevenues.length;
 
-// 5. Вывод результатов
+// Вызов новой функции и деструктуризация результата
+const lowRevenueStats = countLowRevenue(dailyRevenues);
+
+// 4. Вывод результатов
 alert(`Привет, ${userName}! Общая выручка — ${totalRevenue} ₽, в ${highRevenueDaysCount} днях показатели были высокими.`);
 
-// Вывод в консоль
-console.log(`Количество дней с низкой выручкой (<= 3000 ₽): ${lowRevenueCount}`);
-console.log(`Доля дней с низкой выручкой: ${lowRevenueShare.toFixed(2)}%`);
 console.log(`Максимальная дневная выручка: ${maxRevenue} ₽`);
+console.log(`Количество дней с низкой выручкой (<= 3000 ₽): ${lowRevenueStats.count}`);
+console.log(`Доля дней с низкой выручкой: ${lowRevenueStats.share.toFixed(2)}%`);
 
-// 6. Дополнительное условие (ТЗ: если среднее < 5000, вывести в консоль)
+// ИСПРАВЛЕНИЕ 2: Теперь среднее значение = 3857.14 ₽, условие сработает
 if (averageRevenue < 5000) {
     console.log("Стоит проанализировать причины низкой выручки");
 }
