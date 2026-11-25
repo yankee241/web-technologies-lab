@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Главная — Конвертер температур</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="/">Главная</a>
+    <a href="/about">О себе</a>
+  </nav>
+  <h1>Конвертер температур</h1>
+  <form id="temp-form">
+    <input id="value" type="text" value="25" />
+    <select id="from">
+      <option value="C" selected>C</option>
+      <option value="F">F</option>
+      <option value="K">K</option>
+    </select>
+    <span>→</span>
+    <select id="to">
+      <option value="C">C</option>
+      <option value="F" selected>F</option>
+      <option value="K">K</option>
+    </select>
+    <button type="submit">Конвертировать</button>
+  </form>
+  <pre id="result"></pre>
+  <script src="/app.js"></script>
+</body>
+</html>
