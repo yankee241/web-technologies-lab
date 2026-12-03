@@ -1,0 +1,16 @@
+{
+  "name": "lab7-notes",
+  "version": "1.0.0",
+  "description": "ЛР7: Express + SQLite, CRUD, вариант 16 (заметки с тегами)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  }
+}
